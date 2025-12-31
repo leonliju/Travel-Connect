@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Travel Packages - Travel Connect{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>Explore Travel Packages 🌍</h1>
+    <p>Discover amazing destinations crafted specially for Christ University students</p>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a> / Packages
+    </div>
+</div>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    
+    {% if packages %}
+    <div class="grid grid-3">
+        {% for p in packages %}
+        <div class="package-card fade-in">
+            <div class="package-image">
+                🏖️
+            </div>
+            <div class="package-content">
+                <h3 class="package-title">{{ p.package_name }}</h3>
+                
+                <div class="package-meta">
+                    <span>📅 {{ p.duration_days }} days</span>
+                    <span>💺 {{ p.seats_available }} seats</span>
+                </div>
+
+                <div class="package-price">
+                    ₹{{ p.cost }}
+                    <span style="font-size: 14px; font-weight: 400; color: #666;">per person</span>
+                </div>
+
+                <p class="package-description">
+                    Experience the best of {{ p.package_name }} with our carefully curated itinerary. 
+                    From {{ p.start_date|date:"M d" }} to {{ p.end_date|date:"M d, Y" }}.
+                </p>
+
+                <div class="btn-group">
+                    <a href="{% url 'package_detail' p.package_id %}" class="btn btn-outline" style="flex: 1;">
+                        View Details
+                    </a>
+                    <a href="{% url 'book_package' p.package_id %}" class="btn btn-primary" style="flex: 1;">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center" style="padding: 60px 20px;">
+        <div style="font-size: 64px; margin-bottom: 20px;">🎒</div>
+        <h2 style="margin-bottom: 15px;">No Packages Available</h2>
+        <p style="color: #666; margin-bottom: 30px;">Check back soon for exciting new travel packages!</p>
+        <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

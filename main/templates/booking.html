@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Bookings - Travel Connect{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>My Bookings 📋</h1>
+    <p>Track and manage all your travel bookings</p>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a> / My Bookings
+    </div>
+</div>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    
+    {% if bookings %}
+    <div class="grid grid-1">
+        {% for b in bookings %}
+        <div class="card fade-in">
+            <div class="card-body">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
+                    <div>
+                        <h3 style="font-size: 22px; color: #1A1A2E; margin-bottom: 5px;">
+                            {{ b.package.package_name }}
+                        </h3>
+                        <p style="color: #666; font-size: 14px;">
+                            Booking ID: #{{ b.booking_id }}
+                        </p>
+                    </div>
+                    <div>
+                        {% if b.status == "Confirmed" %}
+                        <span class="badge badge-success">{{ b.status }}</span>
+                        {% elif b.status == "Pending" %}
+                        <span class="badge badge-warning">{{ b.status }}</span>
+                        {% elif b.status == "Cancelled" %}
+                        <span class="badge badge-danger">{{ b.status }}</span>
+                        {% else %}
+                        <span class="badge badge-info">{{ b.status }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="grid grid-3" style="margin-bottom: 20px;">
+                    <div>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 5px;">Amount</p>
+                        <p style="font-size: 24px; font-weight: 700; color: #FF6B35;">
+                            ₹{{ b.total_amount }}
+                        </p>
+                    </div>
+                    <div>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 5px;">Booking Date</p>
+                        <p style="font-size: 16px; font-weight: 600; color: #333;">
+                            {{ b.booking_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                    <div>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 5px;">Travel Date</p>
+                        <p style="font-size: 16px; font-weight: 600; color: #333;">
+                            {{ b.package.start_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <a href="{% url 'package_detail' b.package.package_id %}" class="btn btn-outline">
+                        View Package
+                    </a>
+                    <a href="{% url 'complaint' b.booking_id %}" class="btn btn-secondary">
+                        Raise Complaint
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center" style="padding: 60px 20px;">
+        <div style="font-size: 64px; margin-bottom: 20px;">📋</div>
+        <h2 style="margin-bottom: 15px;">No Bookings Yet</h2>
+        <p style="color: #666; margin-bottom: 30px;">Start exploring our amazing travel packages and book your first trip!</p>
+        <a href="{% url 'packages' %}" class="btn btn-primary">Browse Packages</a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

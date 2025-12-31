@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ package.package_name }} - Travel Connect{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>{{ package.package_name }} 🌴</h1>
+    <p>Explore the complete details of this amazing package</p>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a> / 
+        <a href="{% url 'packages' %}">Packages</a> / 
+        {{ package.package_name }}
+    </div>
+</div>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    
+    <!-- Package Overview -->
+    <div class="grid grid-2">
+        <div class="card">
+            <div class="package-image" style="height: 300px; border-radius: 10px; margin-bottom: 20px;">
+                🏖️
+            </div>
+            <div class="package-price" style="margin-bottom: 20px;">
+                ₹{{ package.cost }}
+                <span style="font-size: 16px; font-weight: 400; color: #666;">per person</span>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <span style="display: inline-block; padding: 8px 15px; background: #E0E7FF; color: #004E89; border-radius: 20px; font-weight: 600; margin-right: 10px;">
+                    📅 {{ package.duration_days }} Days
+                </span>
+                <span style="display: inline-block; padding: 8px 15px; background: #FEE2E2; color: #991B1B; border-radius: 20px; font-weight: 600;">
+                    💺 {{ package.seats_available }} Seats Available
+                </span>
+            </div>
+            <div style="margin-bottom: 20px; padding: 15px; background: #F8FAFC; border-radius: 10px; border-left: 4px solid #FF6B35;">
+                <p style="margin: 0; color: #666; line-height: 1.6;">
+                    <strong style="color: #333;">Travel Dates:</strong><br>
+                    From {{ package.start_date|date:"F d, Y" }} to {{ package.end_date|date:"F d, Y" }}
+                </p>
+            </div>
+            <a href="{% url 'book_package' package.package_id %}" class="btn btn-primary btn-block" style="font-size: 18px; padding: 16px;">
+                🎫 Book This Package Now
+            </a>
+        </div>
+
+        <!-- Quick Info -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Package Highlights</h3>
+                </div>
+                <div class="card-body">
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="padding: 15px 0; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center;">
+                            <span style="font-size: 24px; margin-right: 15px;">✈️</span>
+                            <span style="color: #333;">Transportation included</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center;">
+                            <span style="font-size: 24px; margin-right: 15px;">🏨</span>
+                            <span style="color: #333;">Comfortable accommodations</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center;">
+                            <span style="font-size: 24px; margin-right: 15px;">🍽️</span>
+                            <span style="color: #333;">Meals as per itinerary</span>
+                        </li>
+                        <li style="padding: 15px 0; border-bottom: 1px solid #E5E5E5; display: flex; align-items: center;">
+                            <span style="font-size: 24px; margin-right: 15px;">🎯</span>
+                            <span style="color: #333;">Exciting activities</span>
+                        </li>
+                        <li style="padding: 15px 0; display: flex; align-items: center;">
+                            <span style="font-size: 24px; margin-right: 15px;">👥</span>
+                            <span style="color: #333;">Professional tour guide</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Destinations -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">🌍 Destinations Covered</h3>
+        </div>
+        <div class="card-body">
+            {% if destinations %}
+            <div class="grid grid-3">
+                {% for pd in destinations %}
+                <div style="padding: 20px; background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%); border-radius: 12px; border: 2px solid #E5E5E5;">
+                    <h4 style="color: #1A1A2E; font-size: 18px; margin-bottom: 10px; font-weight: 700;">
+                        📍 {{ pd.destination.destination_name }}
+                    </h4>
+                    <p style="color: #666; line-height: 1.6; margin: 0;">
+                        {{ pd.destination.description }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #666; text-align: center; padding: 20px;">No destination details available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Itinerary -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">📋 Day-by-Day Itinerary</h3>
+        </div>
+        <div class="card-body">
+            {% if itinerary %}
+            <div style="position: relative; padding-left: 40px;">
+                {% for it in itinerary %}
+                <div style="position: relative; margin-bottom: 30px; padding: 20px; background: #FFFFFF; border: 2px solid #E5E5E5; border-radius: 12px; transition: all 0.3s ease;">
+                    <div style="position: absolute; left: -40px; top: 20px; width: 30px; height: 30px; background: linear-gradient(135deg, #FF6B35, #e55a2b); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 12px;">
+                        {{ it.day_number }}
+                    </div>
+                    <h4 style="color: #1A1A2E; font-size: 18px; margin-bottom: 10px; font-weight: 700;">
+                        Day {{ it.day_number }}: {{ it.place_visited }}
+                    </h4>
+                    <p style="color: #666; line-height: 1.6; margin: 0;">
+                        {{ it.activity }}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: #666; text-align: center; padding: 20px;">No itinerary available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Activities & Accommodations -->
+    <div class="grid grid-2">
+        <!-- Activities -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">🎯 Activities Included</h3>
+            </div>
+            <div class="card-body">
+                {% if activities %}
+                <ul style="list-style: none; padding: 0;">
+                    {% for a in activities %}
+                    <li style="padding: 15px; margin-bottom: 10px; background: #F8FAFC; border-radius: 10px; border-left: 4px solid #FF6B35;">
+                        <h4 style="color: #1A1A2E; font-size: 16px; margin-bottom: 8px; font-weight: 600;">
+                            {{ a.name }}
+                        </h4>
+                        <div style="display: flex; justify-content: space-between; font-size: 14px; color: #666;">
+                            <span>💰 ₹{{ a.cost }}</span>
+                            <span>⏱️ {{ a.duration }}</span>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p style="color: #666; text-align: center; padding: 20px;">No activities listed.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Accommodations -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">🏨 Accommodation Details</h3>
+            </div>
+            <div class="card-body">
+                {% if accommodations %}
+                <ul style="list-style: none; padding: 0;">
+                    {% for ac in accommodations %}
+                    <li style="padding: 15px; margin-bottom: 10px; background: #F8FAFC; border-radius: 10px; border-left: 4px solid #004E89;">
+                        <h4 style="color: #1A1A2E; font-size: 16px; margin-bottom: 8px; font-weight: 600;">
+                            {{ ac.hotel_name }}
+                        </h4>
+                        <div style="font-size: 14px; color: #666;">
+                            <p style="margin: 5px 0;">🛏️ {{ ac.room_type }}</p>
+                            <p style="margin: 5px 0;">💰 ₹{{ ac.price_per_night }} per night</p>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p style="color: #666; text-align: center; padding: 20px;">No accommodation details available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="text-align: center; margin-top: 30px;">
+        <div class="btn-group" style="justify-content: center;">
+            <a href="{% url 'book_package' package.package_id %}" class="btn btn-primary" style="font-size: 18px; padding: 16px 40px;">
+                🎫 Book This Package
+            </a>
+            <a href="{% url 'packages' %}" class="btn btn-secondary">
+                ← Back to Packages
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

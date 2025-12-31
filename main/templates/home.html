@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Connect - Your Trusted Travel Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A1628;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .btn-quote {
+            padding: 10px 25px;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-quote:hover {
+            background: #ffffff;
+            color: #0A1628;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 60px 60px;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 55%;
+            height: 90vh;
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            border-radius: 50% 0 0 50%;
+            overflow: hidden;
+        }
+
+        .hero-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            animation: wave 15s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            padding: 16px 40px;
+            background: #3B82F6;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-secondary {
+            padding: 16px 40px;
+            background: transparent;
+            color: #ffffff;
+            text-decoration: none;
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #ffffff;
+            color: #0A1628;
+        }
+
+        .play-button {
+            position: absolute;
+            right: 25%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 20;
+        }
+
+        .play-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .play-button::before {
+            content: '▶';
+            font-size: 24px;
+            color: #ffffff;
+            margin-left: 5px;
+        }
+
+        /* Book Trip Section */
+        .book-section {
+            padding: 100px 60px;
+            background: #0F1B2E;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .booking-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .circle-design {
+            width: 800px;
+            height: 800px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .plane-icon {
+            font-size: 120px;
+            margin-bottom: 40px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-20px) rotate(-15deg); }
+        }
+
+        .booking-form {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .form-field {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-field input,
+        .form-field select {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            background: #F9FAFB;
+            color: #1F2937;
+            transition: all 0.3s ease;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: none;
+            border-color: #3B82F6;
+            background: #ffffff;
+        }
+
+        .form-field::before {
+            content: '📍';
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+        }
+
+        .form-field.date::before {
+            content: '📅';
+        }
+
+        .btn-search {
+            width: 100%;
+            padding: 16px;
+            background: #1E3A8A;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-search:hover {
+            background: #1E40AF;
+            transform: translateY(-2px);
+        }
+
+        /* Packages Section */
+        .packages-section {
+            padding: 100px 60px;
+            background: #0A1628;
+        }
+
+        .packages-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .circle-packages {
+            width: 900px;
+            height: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px;
+        }
+
+        .luggage-icon {
+            font-size: 100px;
+            margin-bottom: 40px;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .pricing-card {
+            background: #ffffff;
+            border: 2px solid #E5E7EB;
+            border-radius: 50%;
+            padding: 50px 30px;
+            text-align: center;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card h3 {
+            color: #1F2937;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .pricing-card .price {
+            font-size: 36px;
+            font-weight: 700;
+            color: #3B82F6;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+            color: #6B7280;
+            font-size: 13px;
+        }
+
+        .pricing-card ul li {
+            margin-bottom: 8px;
+        }
+
+        .btn-book {
+            padding: 12px 30px;
+            background: #1E3A8A;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            background: #1E40AF;
+        }
+
+        .btn-see-more {
+            margin-top: 40px;
+            padding: 14px 40px;
+            background: #0F1B2E;
+            color: #ffffff;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-see-more:hover {
+            background: #1E3A8A;
+        }
+
+        @media (max-width: 1200px) {
+            .hero-background {
+                width: 60%;
+            }
+
+            .circle-design,
+            .circle-packages {
+                width: 700px;
+                height: 700px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 20px 30px;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-section {
+                padding: 100px 30px 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            .hero-background {
+                width: 80%;
+            }
+
+            .play-button {
+                right: 15%;
+            }
+
+            .book-section,
+            .packages-section {
+                padding: 60px 30px;
+            }
+
+            .circle-design,
+            .circle-packages {
+                width: 100%;
+                height: auto;
+                border-radius: 30px;
+                padding: 40px 30px;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card {
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/static/images/logo.png" alt="Logo" style="height: 40px;">
+            Travel Connect
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="#packages">Packages</a>
+            <a href="#services">Services</a>
+            <a href="{% url 'login' %}" class="btn-quote">Login</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Travel Connect</h1>
+            <p>Your trusted travel companion for Christ University Students. Explore amazing destinations and create unforgettable memories.</p>
+            <div class="hero-buttons">
+                <a href="{% url 'signup' %}" class="btn-primary">Get Started</a>
+                <a href="{% url 'login' %}" class="btn-secondary">Login</a>
+            </div>
+        </div>
+        <div class="hero-background"></div>
+        <div class="play-button"></div>
+    </section>
+
+    <!-- Book Trip Section -->
+    <section class="book-section" id="book">
+        <div class="section-header">
+            <h2>Book Your Trip</h2>
+            <p>Find and book your perfect adventure today</p>
+        </div>
+        <div class="booking-container">
+            <div class="circle-design">
+                <div class="plane-icon">✈️</div>
+                <form class="booking-form" method="GET" action="{% url 'packages' %}">
+                    <div class="form-field">
+                        <input type="text" name="destination" placeholder="Where You Want Go?">
+                    </div>
+                    <div class="form-field">
+                        <select name="location">
+                            <option>All Locations</option>
+                            <option>Goa</option>
+                            <option>Kerala</option>
+                            <option>Himachal</option>
+                            <option>Rajasthan</option>
+                        </select>
+                    </div>
+                    <div class="form-field date">
+                        <input type="date" name="date">
+                    </div>
+                    <button type="submit" class="btn-search">Search Packages</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section class="packages-section" id="packages">
+        <div class="section-header">
+            <h2>Our Packages</h2>
+            <p>Choose from our carefully curated travel packages</p>
+        </div>
+        <div class="packages-grid">
+            <div class="circle-packages">
+                <div class="luggage-icon">🧳</div>
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <h3>Basic Rate</h3>
+                        <div class="price">₹5000</div>
+                        <ul>
+                            <li>3 Days Package</li>
+                            <li>Transportation</li>
+                            <li>Basic Accommodation</li>
+                            <li>Breakfast Included</li>
+                        </ul>
+                        <button class="btn-book" onclick="window.location.href='{% url 'signup' %}'">Book Now</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Special Rate</h3>
+                        <div class="price">₹8000</div>
+                        <ul>
+                            <li>5 Days Package</li>
+                            <li>Premium Transport</li>
+                            <li>Luxury Hotels</li>
+                            <li>All Meals Included</li>
+                        </ul>
+                        <button class="btn-book" onclick="window.location.href='{% url 'signup' %}'">Book Now</button>
+                    </div>
+                </div>
+                <button class="btn-see-more" onclick="window.location.href='{% url 'signup' %}'">See More Packages</button>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

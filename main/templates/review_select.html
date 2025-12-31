@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Select Package to Review - Travel Connect{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>Write a Review ⭐</h1>
+    <p>Share your travel experience with others</p>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a> / Write Review
+    </div>
+</div>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    
+    {% if packages %}
+    <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <div class="card-header">
+            <h3 class="card-title">Select a Package You've Booked</h3>
+        </div>
+        <div class="card-body">
+            <p style="color: #666; margin-bottom: 30px;">Choose from your completed bookings to share your experience</p>
+            
+            <div style="display: grid; gap: 20px;">
+                {% for p in packages %}
+                <a href="{% url 'write_review' p.package_id %}" style="text-decoration: none;">
+                    <div style="padding: 25px; background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%); border-radius: 15px; border: 2px solid #E5E5E5; transition: all 0.3s ease; cursor: pointer;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="flex: 1;">
+                                <h4 style="color: #1A1A2E; font-size: 20px; margin-bottom: 10px; font-weight: 700;">
+                                    {{ p.package_name }}
+                                </h4>
+                                <div style="display: flex; gap: 20px; font-size: 14px; color: #666;">
+                                    <span>📅 {{ p.duration_days }} Days</span>
+                                    <span>💰 ₹{{ p.cost }}</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 36px;">
+                                ➜
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <style>
+        a > div:hover {
+            transform: translateX(10px);
+            border-color: #FF6B35;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+    </style>
+
+    {% else %}
+    <div class="card text-center" style="max-width: 600px; margin: 0 auto; padding: 60px 20px;">
+        <div style="font-size: 64px; margin-bottom: 20px;">📋</div>
+        <h2 style="margin-bottom: 15px;">No Packages to Review</h2>
+        <p style="color: #666; margin-bottom: 30px;">You need to complete a booking before you can write a review.</p>
+        <div class="btn-group" style="justify-content: center;">
+            <a href="{% url 'packages' %}" class="btn btn-primary">Browse Packages</a>
+            <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

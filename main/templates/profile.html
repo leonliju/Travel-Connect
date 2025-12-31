@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Profile - Travel Connect{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>My Profile 👤</h1>
+    <p>View and manage your personal information</p>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a> / Profile
+    </div>
+</div>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    
+    <div class="grid grid-2">
+        <!-- Personal Information -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Personal Information</h3>
+            </div>
+            <div class="card-body">
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Full Name</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.name }}</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Email Address</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.email }}</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Phone Number</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.phone|default:"Not provided" }}</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Date of Birth</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.dob|date:"F d, Y"|default:"Not provided" }}</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Gender</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.gender|default:"Not specified" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Information -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Academic Information</h3>
+            </div>
+            <div class="card-body">
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Department</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.department.department_name|default:"Not specified" }}</p>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Student Status</label>
+                    <span class="badge badge-success">Active</span>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Enrolled Since</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.created_at|date:"F Y"|default:"N/A" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Information -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Address Information</h3>
+        </div>
+        <div class="card-body">
+            <div class="grid grid-3">
+                <div>
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">Address</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.address|default:"Not provided" }}</p>
+                </div>
+
+                <div>
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">City</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.city|default:"Not provided" }}</p>
+                </div>
+
+                <div>
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">State</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.state|default:"Not provided" }}</p>
+                </div>
+
+                <div>
+                    <label style="font-size: 13px; color: #666; display: block; margin-bottom: 5px;">PIN Code</label>
+                    <p style="font-size: 16px; font-weight: 600; color: #333;">{{ student.pin_code|default:"Not provided" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+</div>
+{% endblock %}

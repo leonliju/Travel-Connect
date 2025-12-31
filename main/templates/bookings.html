@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Bookings - Travel Connect{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+    <h1>My Bookings 📋</h1>
+    <p>Track and manage all your travel bookings</p>
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Dashboard</a> / My Bookings
+    </div>
+</div>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    
+    {% if messages %}
+    <div style="margin-bottom: 30px;">
+        {% for message in messages %}
+        <div style="padding: 15px 20px; border-radius: 10px; margin-bottom: 15px; {% if message.tags == 'success' %}background: #D1FAE5; border-left: 4px solid #10B981; color: #065F46;{% elif message.tags == 'error' %}background: #FEE2E2; border-left: 4px solid #EF4444; color: #991B1B;{% else %}background: #DBEAFE; border-left: 4px solid #3B82F6; color: #1E40AF;{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if bookings %}
+    <div class="grid grid-1">
+        {% for b in bookings %}
+        <div class="card fade-in">
+            <div class="card-body">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
+                    <div>
+                        <h3 style="font-size: 22px; color: #1A1A2E; margin-bottom: 5px;">
+                            {{ b.package.package_name }}
+                        </h3>
+                        <p style="color: #666; font-size: 14px;">
+                            Booking ID: #{{ b.booking_id }}
+                        </p>
+                    </div>
+                    <div>
+                        {% if b.status == "Confirmed" %}
+                        <span class="badge badge-success">{{ b.status }}</span>
+                        {% elif b.status == "Pending" %}
+                        <span class="badge badge-warning">{{ b.status }}</span>
+                        {% elif b.status == "Cancelled" %}
+                        <span class="badge badge-danger">{{ b.status }}</span>
+                        {% else %}
+                        <span class="badge badge-info">{{ b.status }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="grid grid-3" style="margin-bottom: 20px;">
+                    <div>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 5px;">Amount</p>
+                        <p style="font-size: 24px; font-weight: 700; color: #FF6B35;">
+                            ₹{{ b.total_amount }}
+                        </p>
+                    </div>
+                    <div>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 5px;">Booking Date</p>
+                        <p style="font-size: 16px; font-weight: 600; color: #333;">
+                            {{ b.booking_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                    <div>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 5px;">Travel Date</p>
+                        <p style="font-size: 16px; font-weight: 600; color: #333;">
+                            {{ b.package.start_date|date:"M d, Y" }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <a href="{% url 'package_detail' b.package.package_id %}" class="btn btn-outline">
+                        View Package
+                    </a>
+                    
+                    {% if b.status != "Cancelled" %}
+                    <a href="{% url 'complaint' b.booking_id %}" class="btn btn-secondary">
+                        Raise Complaint
+                    </a>
+                    <button onclick="confirmCancel('{{ b.booking_id }}')" class="btn" style="background: #EF4444; color: white;">
+                        Cancel Booking
+                    </button>
+                    {% else %}
+                    <span style="color: #666; font-style: italic;">This booking has been cancelled</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center" style="padding: 60px 20px;">
+        <div style="font-size: 64px; margin-bottom: 20px;">📋</div>
+        <h2 style="margin-bottom: 15px;">No Bookings Yet</h2>
+        <p style="color: #666; margin-bottom: 30px;">Start exploring our amazing travel packages and book your first trip!</p>
+        <a href="{% url 'packages' %}" class="btn btn-primary">Browse Packages</a>
+    </div>
+    {% endif %}
+
+</div>
+
+<!-- Cancel Confirmation Modal -->
+<div id="cancelModal" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: white; border-radius: 20px; padding: 40px; max-width: 500px; width: 90%; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); animation: slideUp 0.3s ease;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="font-size: 64px; margin-bottom: 15px;">⚠️</div>
+            <h2 style="color: #1A1A2E; font-size: 28px; margin-bottom: 15px;">Cancel Booking?</h2>
+            <p style="color: #666; font-size: 16px;">Are you sure you want to cancel this booking? This action cannot be undone.</p>
+        </div>
+
+        <form id="cancelForm" method="POST" action="">
+            {% csrf_token %}
+            <div style="display: flex; gap: 15px;">
+                <button type="button" onclick="closeModal()" class="btn btn-secondary" style="flex: 1;">
+                    No, Keep It
+                </button>
+                <button type="submit" class="btn" style="flex: 1; background: #EF4444; color: white;">
+                    Yes, Cancel Booking
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<script>
+    function confirmCancel(bookingId) {
+        const modal = document.getElementById('cancelModal');
+        const form = document.getElementById('cancelForm');
+        form.action = "{% url 'cancel_booking' 0 %}".replace('0', bookingId);
+        modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('cancelModal');
+        modal.style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('cancelModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+</script>
+
+{% endblock %}

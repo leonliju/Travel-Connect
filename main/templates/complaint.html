@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise Complaint - Travel Connect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .complaint-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .complaint-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .complaint-header h2 {
+            color: #1e293b;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .complaint-header p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .booking-info {
+            background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid #FF6B35;
+        }
+
+        .booking-info h3 {
+            color: #1A1A2E;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .booking-info p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .booking-info strong {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FF6B35;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #FF6B35 0%, #e55a2b 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .back-link a {
+            color: #FF6B35;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .back-link a:hover {
+            color: #e55a2b;
+        }
+
+        .icon {
+            font-size: 64px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .complaint-container {
+                padding: 30px 25px;
+            }
+
+            .complaint-header h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="complaint-container">
+        <div class="icon">📝</div>
+        
+        <div class="complaint-header">
+            <h2>Raise a Complaint</h2>
+            <p>We're here to help resolve your issue</p>
+        </div>
+
+        <div class="booking-info">
+            <h3>Booking Information</h3>
+            <p><strong>Booking ID:</strong> #{{ booking.booking_id }}</p>
+            <p><strong>Package:</strong> {{ booking.package.package_name }}</p>
+            <p><strong>Travel Date:</strong> {{ booking.package.start_date|date:"F d, Y" }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="issue">Describe your issue in detail *</label>
+                <textarea 
+                    id="issue" 
+                    name="issue" 
+                    class="form-control" 
+                    placeholder="Please provide detailed information about your complaint. Include dates, times, and any relevant details that will help us address your concern."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">📤 Submit Complaint</button>
+
+            <div class="back-link">
+                <a href="{% url 'bookings' %}">← Back to My Bookings</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

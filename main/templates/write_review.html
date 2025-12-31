@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write Review - Travel Connect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .review-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .review-header {
+            background: linear-gradient(135deg, #FF6B35 0%, #e55a2b 100%);
+            padding: 50px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .review-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .review-header p {
+            font-size: 16px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 10;
+        }
+
+        .review-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .review-body {
+            padding: 50px 40px;
+        }
+
+        .package-info {
+            background: linear-gradient(135deg, #F8FAFC 0%, #E0E7FF 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 4px solid #FF6B35;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .package-icon {
+            font-size: 48px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .package-details h3 {
+            color: #1A1A2E;
+            font-size: 22px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .package-details p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-section {
+            margin-bottom: 35px;
+        }
+
+        .form-section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A1A2E;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Enhanced Star Rating */
+        .star-rating-wrapper {
+            background: #F8FAFC;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #E5E7EB;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+
+        .star-rating label {
+            cursor: pointer;
+            font-size: 56px;
+            transition: all 0.3s ease;
+            filter: grayscale(100%);
+            opacity: 0.3;
+            position: relative;
+        }
+
+        .star-rating label:hover {
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        /* When a star is selected, it and all stars to the right become colored */
+        .star-rating input[type="radio"]:checked ~ label {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            max-width: 400px;
+            margin: 15px auto 0;
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .rating-description {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: white;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #FF6B35;
+            display: none;
+        }
+
+        .rating-description.active {
+            display: block;
+        }
+
+        /* Comment Box */
+        .comment-wrapper {
+            margin-top: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .char-counter {
+            float: right;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #FF6B35;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 180px;
+        }
+
+        /* Tips Section */
+        .tips-box {
+            background: #FEF3C7;
+            border: 2px solid #F59E0B;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .tips-box h4 {
+            color: #78350F;
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tips-box li {
+            color: #92400E;
+            font-size: 13px;
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .tips-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #F59E0B;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #E5E7EB;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #E5E7EB;
+            color: #1F2937;
+        }
+
+        .btn-secondary:hover {
+            background: #D1D5DB;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .review-header {
+                padding: 40px 25px;
+            }
+
+            .review-header h1 {
+                font-size: 28px;
+            }
+
+            .review-body {
+                padding: 30px 25px;
+            }
+
+            .star-rating label {
+                font-size: 44px;
+            }
+
+            .star-rating {
+                gap: 8px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="review-container">
+        <!-- Header -->
+        <div class="review-header">
+            <div class="review-icon">⭐</div>
+            <h1>Share Your Experience</h1>
+            <p>Your feedback helps fellow travelers make better decisions</p>
+        </div>
+
+        <!-- Body -->
+        <div class="review-body">
+            <!-- Package Info -->
+            <div class="package-info">
+                <div class="package-icon">🎒</div>
+                <div class="package-details">
+                    <h3>{{ package.package_name }}</h3>
+                    <p>Help fellow travelers by sharing your honest review of this amazing package. Your insights make a difference!</p>
+                </div>
+            </div>
+
+            <form method="POST" id="reviewForm">
+                {% csrf_token %}
+                
+                <!-- Rating Section -->
+                <div class="form-section">
+                    <div class="form-section-title">
+                        <span>⭐</span>
+                        <span>Rate Your Experience</span>
+                    </div>
+                    
+                    <div class="star-rating-wrapper">
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5" required>
+                            <label for="star5" onclick="updateRatingText(5)">⭐</label>
+                            
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4" onclick="updateRatingText(4)">⭐</label>
+                            
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3" onclick="updateRatingText(3)">⭐</label>
+                            
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2" onclick="updateRatingText(2)">⭐</label>
+                            
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1" onclick="updateRatingText(1)">⭐</label>
+                        </div>
+
+                        <div class="rating-labels">
+                            <span>Poor</span>
+                            <span>Fair</span>
+                            <span>Good</span>
+                            <span>Great</span>
+                            <span>Excellent</span>
+                        </div>
+
+                        <div class="rating-description" id="ratingText"></div>
+                    </div>
+                </div>
+
+                <!-- Comment Section -->
+                <div class="form-section comment-wrapper">
+                    <div class="form-section-title">
+                        <span>✍️</span>
+                        <span>Write Your Review</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comment">
+                            Tell us about your experience
+                            <span class="char-counter"><span id="charCount">0</span>/500</span>
+                        </label>
+                        <textarea 
+                            id="comment" 
+                            name="comment" 
+                            class="form-control" 
+                            placeholder="Share details about your experience... What did you like? What could be improved? Would you recommend this package to others?"
+                            maxlength="500"
+                            oninput="updateCharCount()"
+                        ></textarea>
+                    </div>
+
+                    <!-- Tips Box -->
+                    <div class="tips-box">
+                        <h4>💡 Tips for a great review:</h4>
+                        <ul>
+                            <li>Mention specific highlights or memorable moments</li>
+                            <li>Comment on accommodation, food, and activities</li>
+                            <li>Share what made your trip special</li>
+                            <li>Be honest and constructive</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <a href="{% url 'review_select' %}" class="btn btn-secondary">
+                        ← Back
+                    </a>
+                    <button type="submit" class="btn btn-submit">
+                        ✓ Submit Review
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Rating text descriptions
+        const ratingTexts = {
+            1: '😞 Poor - We're sorry to hear that',
+            2: '😕 Fair - Could have been better',
+            3: '😊 Good - A decent experience',
+            4: '😄 Great - Really enjoyed it!',
+            5: '🤩 Excellent - Outstanding experience!'
+        };
+
+        // Update rating description
+        function updateRatingText(rating) {
+            const ratingTextEl = document.getElementById('ratingText');
+            ratingTextEl.textContent = ratingTexts[rating];
+            ratingTextEl.classList.add('active');
+        }
+
+        // Character counter
+        function updateCharCount() {
+            const textarea = document.getElementById('comment');
+            const charCount = document.getElementById('charCount');
+            charCount.textContent = textarea.value.length;
+        }
+
+        // Star rating interaction - reverse order highlighting
+        const stars = document.querySelectorAll('.star-rating label');
+        const inputs = document.querySelectorAll('.star-rating input');
+        
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+                // Highlight all stars from right to clicked star
+                stars.forEach((s, i) => {
+                    if (i >= index) {
+                        s.style.filter = 'grayscale(0%)';
+                        s.style.opacity = '1';
+                    } else {
+                        s.style.filter = 'grayscale(100%)';
+                        s.style.opacity = '0.3';
+                    }
+                });
+            });
+        });
+
+        // Form validation
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            const rating = document.querySelector('input[name="rating"]:checked');
+            if (!rating) {
+                e.preventDefault();
+                alert('Please select a rating before submitting!');
+            }
+        });
+    </script>
+</body>
+</html>
